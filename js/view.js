@@ -257,7 +257,7 @@ const View = {
           </div>
           <div class="rank-badge-box">
             <div class="rank-pips">${pips}</div>
-            <span class="rank-label">${skill.rank}</span>
+            <span class="rank-label"><small>RANGO</small><b>${skill.rank.replace(/^RANGO\s*/, "")}</b></span>
           </div>
         </div>
         <p class="skill-summary">${skill.desc}</p>

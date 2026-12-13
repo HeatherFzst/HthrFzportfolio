@@ -604,74 +604,58 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
   gap: 4px;
 }
 
-/* Individual Save Slot */
+/* Fila de álbum: barra negra con borde izquierdo inclinado; al activarla se invierte */
 .save-slot {
   display: flex;
   align-items: stretch;
-  background: linear-gradient(145deg, rgba(8, 20, 45, 0.92), rgba(5, 12, 28, 0.96));
-  border: 2px solid rgba(30, 60, 100, 0.5);
+  background: #000;
+  border: 0;
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  transition: all 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
-  clip-path: polygon(0 0, 100% 0, 99% 100%, 1% 100%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1), background 0.2s;
+  clip-path: polygon(22px 0, 100% 0, 100% 100%, 0 100%);
 }
 
-.save-slot::before {
+.save-slot::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent 0%, rgba(0, 180, 255, 0.03) 50%, transparent 100%);
+  left: 0; top: 0; bottom: 0;
+  width: 10px;
+  background: #e60012;
   opacity: 0;
-  transition: opacity 0.3s;
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
 
-.save-slot:hover {
-  border-color: #00b4ff;
-  transform: translateX(6px);
-  box-shadow: 0 0 16px rgba(0, 180, 255, 0.2), 8px 4px 0 rgba(0, 0, 0, 0.6);
-}
-
-.save-slot:hover::before {
-  opacity: 1;
-}
-
+.save-slot:hover,
 .save-slot.active {
-  background: linear-gradient(145deg, rgba(0, 50, 100, 0.85), rgba(0, 30, 60, 0.92));
-  border-color: #00b4ff;
-  box-shadow: 0 0 22px rgba(0, 180, 255, 0.35), 10px 6px 0 rgba(0, 0, 0, 0.7);
-  transform: translateX(8px) scale(1.01);
+  background: #fff;
+  transform: translateX(8px);
 }
 
+.save-slot:hover::after,
 .save-slot.active::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: #00b4ff;
-  box-shadow: 0 0 12px #00b4ff;
+  opacity: 1;
 }
 
 .slot-number {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
+  width: 56px;
   min-height: 80px;
   font-family: 'BM Space', sans-serif;
   font-size: 28px;
   font-weight: 900;
-  color: rgba(100, 160, 220, 0.4);
-  border-right: 1px solid rgba(30, 60, 100, 0.3);
+  color: #fff;
   flex-shrink: 0;
-  transition: color 0.25s;
+  transition: color 0.2s;
 }
 
+.save-slot:hover .slot-number,
 .save-slot.active .slot-number {
-  color: #00b4ff;
-  text-shadow: 0 0 12px rgba(0, 180, 255, 0.6);
+  color: #000;
 }
 
 .slot-info {
@@ -692,58 +676,39 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .slot-badge {
-  font-size: 10px;
-  font-weight: 900;
-  background: rgba(0, 140, 220, 0.3);
-  color: #80c8ff;
-  padding: 1px 8px;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
+  font-size: 12px;
+  background: #bfefff;
+  color: #001a33;
+  padding: 1px 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  border: 1px solid rgba(0, 180, 255, 0.3);
 }
 
 .slot-badge.special {
-  background: rgba(255, 100, 150, 0.2);
-  color: #ffaacc;
-  border-color: rgba(255, 100, 150, 0.3);
-}
-
-.save-slot.active .slot-badge {
-  background: #00b4ff;
+  background: #fff;
   color: #000;
-  border-color: #00b4ff;
 }
 
+.save-slot:hover .slot-badge.special,
 .save-slot.active .slot-badge.special {
-  background: #ff6b9d;
-  color: #000;
-  border-color: #ff6b9d;
+  background: #000;
+  color: #fff;
 }
 
 .slot-location {
   font-size: 12px;
-  color: #6090b8;
+  color: #bfefff;
   letter-spacing: 0.06em;
   font-weight: 600;
 }
 
-.save-slot.active .slot-location {
-  color: #a0d0f0;
-}
-
 .slot-title {
   font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
-  font-size: 20px;
-  font-weight: 900;
-  color: #c0d8f0;
-  letter-spacing: 0.06em;
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition: color 0.25s;
-}
-
-.save-slot.active .slot-title {
-  color: #ffffff;
-  text-shadow: 0 0 10px rgba(0, 180, 255, 0.4);
 }
 
 .slot-meta {
@@ -754,21 +719,27 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 
 .slot-date {
   font-size: 12px;
-  color: #5090b8;
+  color: #bfefff;
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 
 .slot-count {
   font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
-  font-size: 14px;
-  font-weight: 900;
-  color: #00b4ff;
-  letter-spacing: 0.08em;
+  font-size: 15px;
+  color: #bfefff;
+  letter-spacing: 0.06em;
 }
 
-.save-slot:not(.active) .slot-count {
-  color: #4080a8;
+.save-slot:hover .slot-location,
+.save-slot.active .slot-location,
+.save-slot:hover .slot-title,
+.save-slot.active .slot-title,
+.save-slot:hover .slot-date,
+.save-slot.active .slot-date,
+.save-slot:hover .slot-count,
+.save-slot.active .slot-count {
+  color: #000;
 }
 
 .slot-thumb {
@@ -1806,25 +1777,38 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 /* ---------- Persona 3 Reload Real Tech Card ---------- */
+/* Tarjeta de habilidad: barra negra con borde izquierdo inclinado; al pasar el cursor se invierte */
 .p3r-tech-card {
   position: relative;
-  background: linear-gradient(135deg, rgba(8, 28, 62, 0.88) 0%, rgba(3, 14, 34, 0.94) 100%);
-  border: 1px solid rgba(0, 210, 255, 0.2);
-  border-radius: 6px;
-  padding: 16px 20px;
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  background: #000;
+  border: 0;
+  padding: 16px 22px 16px 28px;
+  clip-path: polygon(24px 0, 100% 0, 100% 100%, 0 100%);
   cursor: pointer;
-  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s, box-shadow 0.22s;
-  box-shadow: 0 6px 20px rgba(0, 10, 28, 0.4);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.2s, color 0.2s;
+}
+
+.p3r-tech-card::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 10px;
+  background: #e60012;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
 }
 
 .p3r-tech-card:hover {
-  transform: translateX(6px) scale(1.015);
-  border-color: var(--elem-color, #00d2ff);
-  box-shadow: 0 10px 28px rgba(0, 210, 255, 0.35), inset 0 0 14px rgba(0, 210, 255, 0.12);
+  transform: translateX(6px);
+  background: #fff;
+  color: #000;
   z-index: 10;
+}
+
+.p3r-tech-card:hover::after {
+  opacity: 1;
 }
 
 .p3r-tech-card .card-header {
@@ -1835,15 +1819,12 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 
 .p3r-tech-card .elem-badge {
   padding: 3px 9px;
-  border-radius: 3px;
   transform: skewX(-8deg);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
 }
 
 .p3r-tech-card .elem-name {
   font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 12px;
-  font-weight: 900;
   color: #010a18;
   letter-spacing: 0.1em;
   display: block;
@@ -1857,21 +1838,23 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 
 .p3r-tech-card .skill-title {
   font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
-  font-size: 19px;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: 0.05em;
+  font-size: 22px;
+  color: inherit;
+  letter-spacing: 0.04em;
   margin: 0;
-  line-height: 1.1;
-  text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+  line-height: 1.05;
 }
 
 .p3r-tech-card .skill-sub {
   font-size: 11px;
-  color: #82d3ff;
+  color: #bfefff;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   margin-top: 2px;
+}
+
+.p3r-tech-card:hover .skill-sub {
+  color: #0a4bd6;
 }
 
 .p3r-tech-card .rank-badge-box {
@@ -1891,28 +1874,43 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
   width: 8px;
   height: 8px;
   transform: rotate(45deg);
-  border: 1px solid rgba(130, 211, 255, 0.35);
+  border: 1px solid rgba(191, 239, 255, 0.6);
   background: transparent;
 }
 
 .p3r-tech-card .pip.active {
   background: var(--elem-color, #00d2ff);
+  border-color: var(--elem-color, #00d2ff);
   box-shadow: 0 0 8px var(--elem-color, #00d2ff);
-  border-color: #ffffff;
+}
+
+.p3r-tech-card:hover .pip {
+  border-color: rgba(0, 0, 0, 0.6);
 }
 
 .p3r-tech-card .rank-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
   font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
-  font-size: 11px;
-  font-weight: 900;
-  color: #ffd700;
-  letter-spacing: 0.08em;
+  line-height: 0.9;
+  color: inherit;
+}
+
+.p3r-tech-card .rank-label small {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+}
+
+.p3r-tech-card .rank-label b {
+  font-size: 30px;
+  font-weight: 800;
 }
 
 .p3r-tech-card .skill-summary {
   font-size: 13px;
   line-height: 1.5;
-  color: #e2e8f0;
+  color: inherit;
   margin: 10px 0 12px;
 }
 
@@ -1923,21 +1921,12 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-tech-card .tech-pill {
-  background: rgba(0, 210, 255, 0.1);
-  border: 1px solid rgba(0, 210, 255, 0.22);
-  color: #f1f5f9;
+  background: #bfefff;
+  color: #001a33;
   padding: 3px 10px;
   font-size: 11px;
-  border-radius: 4px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  transition: all 0.2s;
-}
-
-.p3r-tech-card:hover .tech-pill {
-  border-color: rgba(0, 210, 255, 0.45);
-  background: rgba(0, 210, 255, 0.18);
-  color: #ffffff;
 }
 
 /* Hide bottom HUD buttons on skills and sub-screens so cards reach the bottom of the page */
