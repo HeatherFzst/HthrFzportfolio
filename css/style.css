@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;1,800&family=Barlow:wght@400;600;700&display=swap');
 :root{
   --red:#00a5e6;
   --red-deep:#004ca3;
@@ -14,17 +15,17 @@ html,body{height:100%;}
   font-style: normal;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap');
+
 
 body{
   background:var(--black);
   color:var(--white);
-  font-family: 'M PLUS Rounded 1c', 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  font-family: 'Barlow', 'Arial', sans-serif;
   overflow:hidden;
   -webkit-font-smoothing:antialiased;
   user-select:none;
 }
-.display{font-family:'BM Space', sans-serif;}
+.display{font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;}
 
 /* ---------- HOME BACKGROUND VIDEO ---------- */
 
@@ -83,11 +84,11 @@ body{
   /* Removed the hard blue/black border, kept only a soft drop shadow */
   text-shadow: 4px 4px 6px rgba(0,0,0,0.6);
   /* Make the text visually fatter */
-  -webkit-text-stroke: 3px currentColor;
+  -webkit-text-stroke: 1px currentColor;
   text-align:left;position:relative;padding:2px 14px 2px 4px;
   transform:translateX(-60px) skewX(-10deg);opacity:0;
-  letter-spacing: -0.04em;
-  font-weight: 900;
+  letter-spacing: 0.01em;
+  font-weight: 800;
 }
 .menu-item[data-target="skills"],
 .menu-item[data-target="about"] {
@@ -121,7 +122,7 @@ body{
   position: absolute;
   left: 0; top: 0; right: 0; bottom: 0;
   color: var(--black);
-  -webkit-text-stroke: 3px var(--black);
+  -webkit-text-stroke: 1px var(--black);
   z-index: 1;
   text-shadow: none !important;
   pointer-events: none;
@@ -133,7 +134,7 @@ body{
   position: absolute;
   left: 0; top: 0; right: 0; bottom: 0;
   color: #ff0033;
-  -webkit-text-stroke: 3px #ff0033;
+  -webkit-text-stroke: 1px #ff0033;
   /* Centered at 50%, massively oversized to cover all text on white */
   clip-path: polygon(300% -60%, -15% 50%, 300% 160%);
   z-index: 2;
@@ -185,7 +186,7 @@ body{
 @keyframes pulse{0%,100%{transform:translateY(-50%) rotate(8deg) scale(1);}50%{transform:translateY(-50%) rotate(8deg) scale(1.18);}}
 
 /* ---------- RANSOM LETTERS ---------- */
-.ransom{display:inline-block;white-space:nowrap;font-weight:normal;}
+.ransom{display:inline-block;white-space:nowrap;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;}
 .ransom .ch{
   display:inline-block;
   line-height:1;
@@ -207,7 +208,7 @@ body{
 
 /* ---------- SUB-SCREEN CHROME ---------- */
 .sub{background:transparent;}
-.sub .screen-head{margin:1vh 0 3.5vh;position:relative;display:inline-block;font-family:'BM Space', sans-serif;}
+.sub .screen-head{margin:1vh 0 3.5vh;position:relative;display:inline-block;font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;}
 .sub .screen-head .ransom{font-size:clamp(38px,6vw,84px);}
 .sub .screen-head::after{
   content:"";position:absolute;left:-6px;bottom:-10px;height:10px;width:105%;
@@ -220,7 +221,7 @@ body{
   display:inline-block;margin-left:22px;vertical-align:middle;
   font-size:18px;letter-spacing:.1em;
   background:var(--white);color:var(--black);padding:6px 16px;transform:rotate(-2deg);
-  cursor:pointer;border:0;font-weight:bold;font-family:'BM Space', sans-serif;
+  cursor:pointer;border:0;font-weight:bold;font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   transition:all .15s;
   box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
 }
@@ -261,7 +262,7 @@ body{
 .card .lang::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
   background:var(--lc,var(--red));margin-right:7px;}
 .card h3{
-  font-family:'BM Space', sans-serif;
+  font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size:21px;line-height:1.05;text-transform:uppercase;
   margin-bottom:10px;word-break:break-word;
 }
@@ -297,7 +298,7 @@ body{
 }
 @keyframes liveBlink{0%,100%{opacity:1;}50%{opacity:.25;}}
 .grid-label{
-  font-family:'BM Space', sans-serif;
+  font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size:clamp(15px,1.7vw,20px);text-transform:uppercase;letter-spacing:.12em;
   margin:3.5vh 0 2vh;text-shadow:2px 2px 0 var(--black);
 }
@@ -318,7 +319,7 @@ body{
 
 .contact-chip{
   background:var(--black);color:var(--white);text-decoration:none;
-  font-family:'BM Space', sans-serif;
+  font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size:clamp(16px,2vw,22px);text-transform:uppercase;
   padding:14px 26px;transform:skewX(-8deg) rotate(-1deg);
   transition:transform .15s, background .15s, color .15s;
@@ -584,7 +585,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .save-label {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 14px;
   color: #a8c8e8;
   letter-spacing: 0.12em;
@@ -725,7 +726,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .slot-title {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 20px;
   font-weight: 900;
   color: #c0d8f0;
@@ -753,7 +754,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .slot-count {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 14px;
   font-weight: 900;
   color: #00b4ff;
@@ -862,7 +863,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-photo-ribbon .ribbon-title {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 22px;
   color: #ffffff;
   letter-spacing: 0.06em;
@@ -970,7 +971,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 
 .p3r-photo-watermark .wm-title {
   display: block;
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 16px;
   color: #fff;
   letter-spacing: 0.08em;
@@ -1153,7 +1154,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .reel-title-wrap .reel-title {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 18px;
   color: #fff;
   letter-spacing: 0.05em;
@@ -1372,7 +1373,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
   background: #000;
   border: 2px solid #00b4ff;
   color: #fff;
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 14px;
   padding: 5px 16px;
   cursor: pointer;
@@ -1459,7 +1460,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-header-category .cat-title {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 14px;
   letter-spacing: 0.08em;
   color: #ffffff;
@@ -1556,7 +1557,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-char-name {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 28px;
   font-weight: 900;
   letter-spacing: 0.08em;
@@ -1624,7 +1625,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-vital-meter .vital-tag {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 12px;
   font-weight: 900;
   padding: 1px 6px;
@@ -1690,7 +1691,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
   color: #00d2ff;
   padding: 4px 12px;
   border-radius: 4px;
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -1717,7 +1718,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-arcana-badge .arcana-name {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-weight: 900;
   color: #ffffff;
   letter-spacing: 0.06em;
@@ -1767,7 +1768,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 .col-sec-badge {
   background: #00d2ff;
   color: #000c1e;
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 11px;
   font-weight: 900;
   padding: 2px 7px;
@@ -1775,7 +1776,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .col-sec-title {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 16px;
   color: #ffffff;
   letter-spacing: 0.08em;
@@ -1834,7 +1835,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-tech-card .elem-name {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 12px;
   font-weight: 900;
   color: #010a18;
@@ -1849,7 +1850,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-tech-card .skill-title {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 19px;
   font-weight: 900;
   color: #ffffff;
@@ -1895,7 +1896,7 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-tech-card .rank-label {
-  font-family: 'BM Space', sans-serif;
+  font-family: 'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
   font-size: 11px;
   font-weight: 900;
   color: #ffd700;
