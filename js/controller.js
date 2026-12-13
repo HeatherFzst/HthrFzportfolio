@@ -12,6 +12,7 @@ const Controller = {
     this.bindMenu();
     this.bindKeyboard();
     this.bindPhotography();
+    this.bindProjects();
     this.loadProjects();
 
     const checkHash = () => {
@@ -42,6 +43,18 @@ const Controller = {
       },
       () => { this.transitioning = false; }
     );
+  },
+
+  // Hover and click on a project row select it; Enter/arrows are in bindKeyboard
+  bindProjects() {
+    View.els.projList.addEventListener("mouseover", e => {
+      const row = e.target.closest(".proj-item");
+      if (row) View.selectProject(+row.dataset.index);
+    });
+    View.els.projList.addEventListener("click", e => {
+      const row = e.target.closest(".proj-item");
+      if (row) View.selectProject(+row.dataset.index);
+    });
   },
 
   loadProjects() {
@@ -222,6 +235,19 @@ const Controller = {
         if (e.key === "ArrowLeft" || e.key === "q" || e.key === "Q" || e.key === "ArrowRight" || e.key === "e" || e.key === "E") {
           View.playSelect();
           View.animateP3RStats();
+          e.preventDefault();
+        } else if (e.key === "Escape") {
+          this.goTo("home");
+        }
+      } else if (Model.state.screen === "projects") {
+        const n = Model.featured.length;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          const delta = e.key === "ArrowDown" ? 1 : -1;
+          View.selectProject((Model.state.projectIndex + delta + n) % n);
+          View.playSelect();
+          e.preventDefault();
+        } else if (e.key === "Enter") {
+          window.open(Model.featured[Model.state.projectIndex].url, "_blank", "noopener");
           e.preventDefault();
         } else if (e.key === "Escape") {
           this.goTo("home");

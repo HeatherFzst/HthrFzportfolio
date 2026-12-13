@@ -11,7 +11,8 @@ const View = {
     screens:    {},   // filled in init()
     menuItems:  [],
     wipe:       document.getElementById("wipe"),
-    featGrid:   document.getElementById("feat-grid"),
+    projList:    document.getElementById("proj-list"),
+    projPreview: document.getElementById("proj-preview"),
     sfxHover:   document.getElementById("sfx-hover"),
     sfxSelect:  document.getElementById("sfx-select"),
     sfxBack:    document.getElementById("sfx-back"),
@@ -62,11 +63,6 @@ const View = {
   },
 
   // Deterministic pseudo-random hash (so letters look the same every visit)
-  hash(str) {
-    let h = 9;
-    for (let i = 0; i < str.length; i++) h = Math.imul(h ^ str.charCodeAt(i), 387420489);
-    return (h ^ h >>> 9) >>> 0;
-  },
 
   /* ---------- Clean Tech Lettering (P3R Style) ---------- */
   ransomize(el) {
@@ -153,10 +149,6 @@ const View = {
   },
 
   /* ---------- Project cards ---------- */
-  cardThumb(src) {
-    return `<div class="thumb"><img src="${src}" alt="" loading="lazy"
-      onerror="this.closest('.thumb').remove()"></div>`;
-  },
 
   // Split "Medical Image…" so the first word renders red
   splitTitle(title) {
@@ -165,21 +157,32 @@ const View = {
   },
 
   renderFeatured(list) {
-    this.els.featGrid.innerHTML = "";
-    list.forEach((f, i) => {
-      const a = document.createElement("a");
-      a.className = "card feat";
-      a.href = f.url; a.target = "_blank"; a.rel = "noopener";
-      a.style.setProperty("--tilt", ((this.hash(f.title) % 5) - 2) * 0.8 + "deg");
-      a.style.setProperty("--d", i * 70 + "ms");
-      a.innerHTML = `
-        ${this.cardThumb(f.img)}
-        <span class="lang" style="--lc:${f.color}">${f.tag}</span>
-        <h3>${f.live ? '<span class="live-dot"></span>' : ""}${this.splitTitle(f.title)}</h3>
+    const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+    this.els.projList.innerHTML = list.map((f, i) => `
+      <li class="proj-item" data-index="${i}">
+        <span class="proj-roman">${ROMAN[i] || i + 1}</span>
+        <span class="proj-name">${f.title}</span>
+        <span class="proj-tag">${f.tag}</span>
+      </li>`).join("");
+    this.selectProject(Model.state.projectIndex || 0);
+  },
+
+  // Marks one project as selected in the list and shows its preview on the right
+  selectProject(i) {
+    const list = Model.featured || [];
+    if (!list.length) return;
+    i = Math.max(0, Math.min(list.length - 1, i));
+    Model.state.projectIndex = i;
+    this.els.projList.querySelectorAll(".proj-item").forEach((el, k) => el.classList.toggle("active", k === i));
+    const f = list[i];
+    this.els.projPreview.innerHTML = `
+      <div class="proj-media">${f.img ? `<img src="${f.img}" alt="Vista previa de ${f.title}">` : ""}</div>
+      <div class="proj-info">
+        <span class="proj-live">${f.live ? "En vivo" : "Destacado"}</span>
+        <h3>${this.splitTitle(f.title)}</h3>
         <p>${f.desc}</p>
-        <div class="meta"><span>${f.live ? "EN VIVO" : "DESTACADO"}</span><span class="go">${f.cta}</span></div>`;
-      this.els.featGrid.appendChild(a);
-    });
+        <a class="proj-cta" href="${f.url}" target="_blank" rel="noopener">Ver en GitHub →</a>
+      </div>`;
   },
 
   /* ---------- Persona 3 Reload Real Tech Arsenal & Developer Profile ---------- */

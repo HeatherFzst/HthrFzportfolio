@@ -10,6 +10,7 @@ const Model = {
     screen: "home",        // which screen is showing
     menuIndex: 0,          // selected item on the home menu
     skillsBuilt: false,
+    projectIndex: 0,
     currentAlbum: "comiccon",
     photoIndices: {
       comiccon: 0,
