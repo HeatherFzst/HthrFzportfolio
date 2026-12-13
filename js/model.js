@@ -61,7 +61,7 @@ const Model = {
   ],
 
   p3rStats: {
-    developerName: "Heather",
+    developerName: "Josue Tejeda",
     title: "DESARROLLADOR FULL-STACK Y CREATIVO",
     badge: "INGENIERO",
     level: 99,
