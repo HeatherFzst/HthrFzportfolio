@@ -1,54 +1,84 @@
-# Persona-Style Portfolio — Numal Das
+# Portfolio estilo Persona 3 Reload — Heather
 
-A Persona menu-inspired portfolio, structured as Model–View–Controller.
+Portfolio personal con un menú inspirado en Persona 3 Reload. Es un sitio estático: no necesita dependencias ni base de datos, y está organizado en **Modelo–Vista–Controlador**.
 
-## Structure
+## Pantallas
+
+- **Inicio:** menú con Proyectos, Habilidades, Fotografía y Sobre mí.
+- **Proyectos:** tarjetas destacadas con enlace a GitHub.
+- **Habilidades:** perfil de desarrollador y arsenal técnico en tarjetas.
+- **Fotografía:** álbumes con galería de miniaturas, vista ampliada y lightbox.
+- **Sobre mí:** texto en primera persona.
+
+Cada pantalla tiene su propio fondo. Solo se reproduce el vídeo de la pantalla activa y el resto queda en pausa.
+
+## Estructura
 
 ```
-├── index.html            View skeleton — markup only, no logic or styles
+├── index.html            Vista: marcado de todas las pantallas
 ├── css/
-│   └── style.css         All styling (theme colors in :root at the top)
+│   └── style.css         Estilos (variables de color al inicio)
 ├── js/
-│   ├── model.js          DATA — projects, skills, GitHub fetch, app state
-│   ├── view.js           DOM — rendering, ransom lettering, wipe, cursor, sound
-│   └── controller.js     EVENTS — keyboard/mouse input, navigation logic
-└── assets/
-    ├── sfx/select.mp3    Menu sound (plays on select/confirm)
-    ├── cursors/          Animated cursor sprite strips (30 frames each)
-    ├── menus/            per-screen backgrounds: home.jpg, skills.jpg, about.jpg,
-    │                     contact.jpg (included) — add projects.jpg to complete the set
-    ├── cv/               your downloadable CV (linked from About + Contact)
-    ├── hero.png          ← optional: extra art layered on the home screen
-    ├── me.jpg            ← add: your photo for the About polaroid
-    └── projects/         ← add: card thumbnails
-        ├── bsl.png, medcnn.png, gesture.png, rapidcheck.png   (featured)
-        └── <RepoName>.png  (auto-matched to GitHub repos by exact name)
+│   ├── model.js          Datos: proyectos destacados, habilidades y álbumes
+│   ├── view.js           DOM: render, letras, transiciones, sonido, lightbox
+│   └── controller.js     Eventos: teclado, ratón y navegación
+├── assets/
+│   ├── video/            Fondos en vídeo (bg, projects_bg, skills_bg, sub_bg)
+│   │                     y about_bg_static.jpg para Sobre mí
+│   ├── fotografia/       Fotos de cada álbum y sus miniaturas (thumbs/)
+│   ├── projects/         Imágenes de las tarjetas de proyectos
+│   ├── cursors/          Cursores animados (normal.png, link.png)
+│   ├── sfx/              Sonidos del menú (hover, select, back)
+│   └── fonts/            Fuente BM Space
+└── server.js             Servidor local con recarga automática (opcional)
 ```
 
-Missing images hide themselves — no broken icons.
+## Editar contenido
 
-The video folder inside assets are not uploaded as they exceed 500MB. I recommand downloading them online and add them inside assets in a new video folder later on. 
+- **js/model.js:** proyectos destacados (`featured`), habilidades (`p3rStats`) y álbumes de fotos (`albums`).
+- **index.html:** nombre (`<h1 id="big-name">` y `<title>`), texto de Sobre mí y enlaces de la portada.
+- **css/style.css:** colores en las variables de `:root`.
 
-## Editing content
+## Ejecutar en local
 
-Everything you'd normally want to change lives in **js/model.js**:
-featured projects, skill bars, thumbnail overrides, your GitHub username.
-Bio and contact links are plain HTML in **index.html**.
-Colors are CSS variables at the top of **css/style.css**.
+Abre una terminal en la carpeta del proyecto y elige una opción:
 
-## Run locally
+Con el servidor de Python:
 
 ```
-python3 -m http.server
+python -m http.server 8000
 ```
-then open http://localhost:8000 — opening index.html directly (file://)
-blocks the audio fetch and GitHub API in most browsers.
 
-## Deploy
+Luego abre http://localhost:8000
 
-Push the whole folder to a GitHub repo, enable Pages
-(Settings → Pages → Deploy from branch → main → / root). Done.
+Con el servidor incluido (requiere Node.js), que recarga la página al guardar cambios:
 
-## Controls
+```
+node server.js
+```
 
-↑ / ↓ select · Enter confirm · Esc back · click the name to go home
+Luego abre http://127.0.0.1:8080
+
+Conviene usar un servidor en vez de abrir `index.html` directamente: en muchos navegadores, al abrir el archivo como `file://` no cargan los sonidos ni los vídeos.
+
+## Publicar en GitHub Pages
+
+Settings → Pages → Deploy from branch → `main` → `/ (root)`.
+
+Sitio publicado: https://heatherfzst.github.io/HthrFzportfolio/
+
+## Controles
+
+**Menú de inicio**
+- ↑ / ↓ para elegir una sección, Enter para entrar, o clic en la sección.
+
+**Todas las pantallas**
+- Esc vuelve al menú.
+
+**Fotografía**
+- ← / → cambian de foto.
+- Enter, o un clic en la foto, abre la foto actual en grande.
+- En el lightbox: PREV / NEXT cambian de foto y Esc lo cierra.
+
+**Habilidades**
+- ← / → o Q / E repiten la animación de las tarjetas.
