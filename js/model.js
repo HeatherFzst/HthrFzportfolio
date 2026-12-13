@@ -41,13 +41,13 @@ const Model = {
     },
     {
       title: "Microcréditos Web",
-      tag: "FinTech / Flask",
+      tag: "FinTech / SQLite",
       color: "#00e5a3",
       live: false,
       url: "https://github.com/HeatherFzst/microcreditos_web",
       cta: "Ver en GitHub →",
       img: "assets/projects/microcreditos.png",
-      desc: "Sistema web de gestión de microcréditos y solicitudes para jóvenes emprendedores desarrollado en Python/Flask y SQLite (UNITEC)."
+      desc: "Sistema web de gestión de microcréditos y solicitudes para jóvenes emprendedores desarrollado en Python y SQLite (UNITEC)."
     },
     {
       title: "Flores Amarillas",
