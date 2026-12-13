@@ -12,9 +12,6 @@ const View = {
     menuItems:  [],
     wipe:       document.getElementById("wipe"),
     featGrid:   document.getElementById("feat-grid"),
-    repoGrid:   document.getElementById("repo-grid"),
-    repoStatus: document.getElementById("repo-status"),
-    skillsBody: document.getElementById("skills-body"),
     sfxHover:   document.getElementById("sfx-hover"),
     sfxSelect:  document.getElementById("sfx-select"),
     sfxBack:    document.getElementById("sfx-back"),
@@ -47,18 +44,6 @@ const View = {
     reelCountText:    document.getElementById("reel-count-text"),
     lightboxAlbumTitle: document.getElementById("lightbox-album-title"),
     albumSlots:        document.querySelectorAll(".save-slot[data-album]"),
-    // P3R Stats
-    paramsList:         document.getElementById("p3r-params-list"),
-    skillsGrid:         document.getElementById("p3r-skills-grid"),
-    socialGrid:         document.getElementById("p3r-social-cards-grid"),
-    panelCombat:        document.getElementById("panel-combat-view"),
-    panelSocial:        document.getElementById("panel-social-view"),
-    tabSocial:          document.getElementById("p3r-tab-social"),
-    tabCombat:          document.getElementById("p3r-tab-combat"),
-    promptSocialToggle: document.getElementById("prompt-social-toggle"),
-    promptToggleText:   document.getElementById("prompt-toggle-text"),
-    btnL1:              document.getElementById("p3r-btn-l1"),
-    btnR1:              document.getElementById("p3r-btn-r1"),
   },
 
   init() {
@@ -71,8 +56,8 @@ const View = {
     if(this.els.sfxSelect) this.els.sfxSelect.volume = 0.45;
     if(this.els.sfxBack) this.els.sfxBack.volume = 0.45;
     this.startClock();
-    this.startParallax();
     this.startCursor();
+    this.syncBgVideo(document.body.dataset.screen || "home");
     document.body.classList.add("loaded");
   },
 
@@ -100,12 +85,34 @@ const View = {
   },
 
   /* ---------- Screens & menu ---------- */
+  // One background video per screen; only the active screen's video plays.
+  // "about" uses a static image, so every video is paused there.
+  bgVideoFor: {
+    home: "main-bg-video",
+    projects: "projects-bg-video",
+    skills: "skills-bg-video",
+    fotografia: "sub-bg-video",
+  },
+
+  syncBgVideo(name) {
+    const active = this.bgVideoFor[name];
+    document.querySelectorAll("video.bg-video").forEach(v => {
+      if (v.id === active) {
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      } else {
+        v.pause();
+      }
+    });
+  },
+
   showScreen(name) {
     const s = this.els.screens;
     Object.values(s).forEach(sc => sc.classList.remove("active"));
     s[name].classList.add("active");
     s[name].scrollTop = 0;
     document.body.dataset.screen = name;
+    this.syncBgVideo(name);
   },
 
   setMenuSelection(index) {
@@ -172,31 +179,6 @@ const View = {
         <p>${f.desc}</p>
         <div class="meta"><span>${f.live ? "LIVE NOW" : "HIGHLIGHT"}</span><span class="go">${f.cta}</span></div>`;
       this.els.featGrid.appendChild(a);
-    });
-  },
-
-  renderRepos(repos, statusText, model) {
-    this.els.repoStatus.textContent = statusText;
-    this.els.repoGrid.innerHTML = "";
-    repos.forEach((r, i) => {
-      const a = document.createElement("a");
-      a.className = "card";
-      a.href = r.html_url; a.target = "_blank"; a.rel = "noopener";
-      a.style.setProperty("--tilt", ((this.hash(r.name) % 5) - 2) * 0.8 + "deg");
-      a.style.setProperty("--d", i * 70 + "ms");
-      a.style.setProperty("--lc", model.langColors[r.language] || "#e60012");
-      const pretty = r.name.replace(/[-_]/g, " ").replace(/\b\w/g, c => c.toUpperCase());
-      const img = model.projectImages[r.name] || `assets/projects/${r.name}.png`;
-      a.innerHTML = `
-        ${this.cardThumb(img)}
-        <span class="lang">${r.language || "Repo"}</span>
-        <h3>${this.splitTitle(pretty)}</h3>
-        <p>${r.description || "No description yet, but the code speaks for itself."}</p>
-        <div class="meta">
-          <span>★ ${r.stargazers_count || 0}</span>
-          <span class="go">View on GitHub →</span>
-        </div>`;
-      this.els.repoGrid.appendChild(a);
     });
   },
 
@@ -316,13 +298,6 @@ const View = {
     });
   },
 
-  // Backward compatibility alias
-  renderSkills(groups) {
-    if (Model.p3rStats) {
-      this.renderP3RStats(Model.p3rStats);
-    }
-  },
-
   /* ---------- Fotografia (Comic Con 2026 / Peluche Miku) ---------- */
   renderPhotoGallery(albumData, currentIndex) {
     if (!this.els.photoThumbGrid || !albumData || !albumData.photos || !albumData.photos.length) return;
@@ -410,35 +385,12 @@ const View = {
     this.els.lightbox.setAttribute("aria-hidden", "true");
   },
 
-  /* ---------- Ambient: clock, parallax, animated cursor ---------- */
+  /* ---------- Ambient: clock, animated cursor ---------- */
   startClock() {
     setInterval(() => {
       this.els.clock.textContent =
         new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · IND";
     }, 1000);
-  },
-
-  startParallax() {
-    if (this.reducedMotion) return;
-    const stripes = document.getElementById("bg-stripes");
-    const halftone = document.getElementById("bg-halftone");
-    const arts = [...document.querySelectorAll(".menu-art")];
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-    addEventListener("mousemove", e => {
-      tx = e.clientX / innerWidth - 0.5;
-      ty = e.clientY / innerHeight - 0.5;
-    }, { passive: true });
-    const loop = () => {
-      cx += (tx - cx) * 0.02; cy += (ty - cy) * 0.02;
-      if (stripes) stripes.style.transform = `translate(${cx * 3}px, ${cy * 2}px)`;
-      if (halftone) halftone.style.transform = `translate(${cx * -4}px, ${cy * -3}px)`;
-      arts.forEach(a => {
-        if (a.isConnected)
-          a.style.transform = `translate(${cx * 2}px, ${cy * 1}px) scale(1.01)`;
-      });
-      requestAnimationFrame(loop);
-    };
-    loop();
   },
 
   // 30-frame sprite-strip cursor extracted from the original .ani files

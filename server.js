@@ -93,7 +93,18 @@ const server = http.createServer((req, res) => {
 
   if (reqUrl === '/') reqUrl = '/index.html';
 
-  const filePath = path.join(__dirname, decodeURIComponent(reqUrl));
+  let filePath;
+  try {
+    filePath = path.resolve(__dirname, decodeURIComponent(reqUrl).replace(/^[\/\\]+/, ''));
+  } catch (_) {
+    res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('400 Bad Request');
+  }
+  // Impide salir de la carpeta del proyecto (../, %2e%2e/, etc.)
+  if (filePath !== __dirname && !filePath.startsWith(__dirname + path.sep)) {
+    res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('403 Forbidden');
+  }
   const ext = path.extname(filePath).toLowerCase();
   const contentType = mimeTypes[ext] || 'application/octet-stream';
 

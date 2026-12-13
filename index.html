@@ -11,11 +11,11 @@
 <!-- Background art layers -->
 <div id="bg" aria-hidden="true">
   <div class="bg-layer" id="bg-video-container" style="position:absolute;inset:0;overflow:hidden;pointer-events:none;">
-    <video id="main-bg-video" class="bg-video" src="assets/video/bg.mp4" autoplay muted loop playsinline></video>
-    <video id="projects-bg-video" class="bg-video" src="assets/video/projects_bg.mp4" autoplay muted loop playsinline></video>
-    <video id="skills-bg-video" class="bg-video" src="assets/video/skills_bg.mp4" autoplay muted loop playsinline></video>
+    <video id="main-bg-video" class="bg-video" src="assets/video/bg.mp4" preload="none" muted loop playsinline></video>
+    <video id="projects-bg-video" class="bg-video" src="assets/video/projects_bg.mp4" preload="none" muted loop playsinline></video>
+    <video id="skills-bg-video" class="bg-video" src="assets/video/skills_bg.mp4" preload="none" muted loop playsinline></video>
     <img id="about-bg-img" class="bg-video about-bg-static" src="assets/video/about_bg_static.jpg" alt="" />
-    <video id="sub-bg-video" class="bg-video" src="assets/video/sub_bg.mp4" autoplay muted loop playsinline></video>
+    <video id="sub-bg-video" class="bg-video" src="assets/video/sub_bg.mp4" preload="none" muted loop playsinline></video>
   </div>
   <div class="bg-layer" id="bg-vignette"></div>
 </div>
@@ -69,9 +69,6 @@
       <button class="back-btn" data-back>◀ BACK</button>
       <div class="grid-label"><span class="bar"></span>Featured</div>
       <div id="feat-grid" class="grid"></div>
-      <div class="grid-label"><span class="bar"></span>All repositories</div>
-      <div id="repo-status">Próximamente...</div>
-      <div id="repo-grid" class="grid"></div>
     </section>
 
     <!-- FOTOGRAFIA -->
@@ -126,8 +123,8 @@
           </div>
         </div>
         <div class="save-screen-footer">
-          <span class="save-hint"><span class="key">⊙</span>Confirm</span>
-          <span class="save-hint"><span class="key">⊗</span>Back</span>
+          <span class="save-hint"><span class="key">Enter</span>Confirm</span>
+          <span class="save-hint"><span class="key">Esc</span>Back</span>
         </div>
       </div>
       
@@ -222,7 +219,7 @@
             <button class="modal-close-btn" id="lightbox-close-btn">✕ CERRAR</button>
           </div>
           <div class="p3r-modal-body">
-            <img id="lightbox-img-el" src="" alt="Comic Con 2026">
+            <img id="lightbox-img-el" alt="Comic Con 2026">
           </div>
           <div class="p3r-modal-nav">
             <button class="modal-arrow prev" id="modal-prev-btn">◀ PREV</button>

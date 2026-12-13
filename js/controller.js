@@ -12,12 +12,11 @@ const Controller = {
     this.bindMenu();
     this.bindKeyboard();
     this.bindPhotography();
-    this.bindSkills();
     this.loadProjects();
 
     const checkHash = () => {
       const hash = window.location.hash.replace("#", "");
-      if (["projects", "skills", "fotografia", "about", "contact"].includes(hash)) {
+      if (["projects", "skills", "fotografia", "about"].includes(hash)) {
         this.goTo(hash);
       }
     };
@@ -67,15 +66,6 @@ const Controller = {
     View.animateP3RStats();
   },
 
-  setP3RView(mode) {
-    Model.p3rStats.activeTab = mode;
-    View.setP3RView(mode, true);
-  },
-
-  bindSkills() {
-    // Unified view without shoulder buttons
-  },
-
   loadFotografia() {
     View.renderPhotoGallery(Model.currentAlbumData, Model.currentPhotoIndex);
   },
@@ -100,11 +90,6 @@ const Controller = {
   },
 
   bindPhotography() {
-    // Initial render in background so it is ready
-    if (Model.currentAlbumData) {
-      View.renderPhotoGallery(Model.currentAlbumData, Model.currentPhotoIndex);
-    }
-
     // Category / Album slots (P3R save/load screen style)
     document.querySelectorAll(".save-slot[data-album]").forEach(slot => {
       slot.addEventListener("click", () => {
