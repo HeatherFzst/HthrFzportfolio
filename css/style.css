@@ -52,7 +52,7 @@ body{
 
 /* ============ SCREENS ============ */
 .screen{
-  position:absolute;inset:0;padding:2vh 4vw;
+  position:absolute;inset:0;padding:2vh 4vw;isolation:isolate;
   display:none;overflow-y:auto;overflow-x:hidden;
   scrollbar-width:thin;scrollbar-color:var(--red) transparent;
 }
@@ -208,16 +208,22 @@ body{
 
 /* ---------- SUB-SCREEN CHROME ---------- */
 .sub{background:transparent;}
-.sub .screen-head{margin:1vh 0 3.5vh;position:relative;display:inline-block;font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;}
-.sub .screen-head .ransom{font-size:clamp(38px,6vw,84px);}
-.sub .screen-head::after{
-  content:"";position:absolute;left:-6px;bottom:-10px;height:10px;width:105%;
-  background:var(--red);transform:skewX(-24deg);
+/* Títulos de pantalla: marca de agua gigante, detrás del contenido, recortada por la derecha y abajo */
+.sub .screen-head{
+  position:absolute;top:5vh;right:-2vw;z-index:-1;pointer-events:none;
+  display:block;height:24vh;overflow:hidden;white-space:nowrap;
+  transform:rotate(-4deg);
+  font-family:'Barlow Condensed', sans-serif;font-style:italic;font-weight:800;
+}
+.sub .screen-head .ransom{
+  font-size:17vw;line-height:.85;color:rgba(246,244,239,.18);
+  -webkit-text-stroke:0;text-shadow:none;
 }
 .back-hint{
   display:none; /* deprecated */
 }
 .back-btn{
+  position:relative;z-index:2;
   display:inline-block;margin-left:22px;vertical-align:middle;
   font-size:18px;letter-spacing:.1em;
   background:var(--white);color:var(--black);padding:6px 16px;transform:rotate(-2deg);
