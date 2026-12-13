@@ -8,144 +8,181 @@ const Controller = {
   audioUnlocked: false,
 
   init() {
-  View.init();
-  this.bindMenu();
-  this.bindKeyboard();
-  this.bindAudioUnlock();
-  this.bindAudioButton();
-  this.bindContactForm();
-},
+    View.init();
+    this.bindMenu();
+    this.bindKeyboard();
+    this.bindPhotography();
+    this.bindSkills();
+    this.loadProjects();
 
-  /* ---------- Contact form (relayed via formsubmit.co, mailto fallback) ---------- */
-  bindContactForm() {
-    const form = document.getElementById("contact-form");
-    if (!form) return;
-    const status = document.getElementById("form-status");
-    const btn = form.querySelector(".form-send");
-
-    form.addEventListener("submit", async e => {
-      e.preventDefault();
-      const data = Object.fromEntries(new FormData(form).entries());
-      if (data._honey) return;  // honeypot caught a bot
-      if (!data.name.trim() || !data.email.trim() || !data.message.trim()) {
-        status.textContent = "Fill in all three fields first.";
-        return;
+    const checkHash = () => {
+      const hash = window.location.hash.replace("#", "");
+      if (["projects", "skills", "fotografia", "about", "contact"].includes(hash)) {
+        this.goTo(hash);
       }
-      btn.disabled = true;
-      status.textContent = "Sending…";
-      try {
-        const res = await fetch(`https://formsubmit.co/ajax/${Model.contactEmail}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify({
-            name: data.name,
-            email: data.email,
-            message: data.message,
-            _subject: `Portfolio message from ${data.name}`,
-          }),
-        });
-        if (!res.ok) throw new Error(res.status);
-        status.textContent = "Sent! I'll get back to you soon.";
-        form.reset();
-        this.play();
-      } catch {
-        // relay unreachable: open the visitor's own mail app instead
-        status.textContent = "Couldn't reach the relay, opening your email app instead…";
-        const subject = encodeURIComponent(`Portfolio message from ${data.name}`);
-        const body = encodeURIComponent(`${data.message}\n\nReply to: ${data.email}`);
-        location.href = `mailto:${Model.contactEmail}?subject=${subject}&body=${body}`;
-      } finally {
-        btn.disabled = false;
-      }
-    });
+    };
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
   },
 
   /* ---------- Navigation ---------- */
-goTo(screen) { 
-  if (this.transitioning || screen === Model.state.screen) return; 
-  this.transitioning = true; 
-  this.play(); 
+  goTo(screen) { 
+    if (this.transitioning || screen === Model.state.screen) return; 
+    this.transitioning = true; 
+    
+    if (screen === "home") View.playBack();
+    else View.playSelect();
 
-  View.wipe( 
-      () => {                       // mid-wipe: swap screens while covered
+    View.wipe( 
+      () => { // mid-wipe: swap screens while covered
         Model.state.screen = screen;
         View.showScreen(screen);
         if (screen === "projects") this.loadProjects();
         if (screen === "skills") this.loadSkills();
+        if (screen === "fotografia") this.loadFotografia();
       },
       () => { this.transitioning = false; }
     );
   },
 
+  loadProjects() {
+    if (Model.featured && Model.featured.length) {
+      View.renderFeatured(Model.featured);
+    }
+  },
+
   select(index) {
     const n = View.els.menuItems.length;
     const next = (index + n) % n;
-    if (next !== Model.state.menuIndex) this.play();
+    if (next !== Model.state.menuIndex) View.playHover();
     Model.state.menuIndex = next;
     View.setMenuSelection(next);
   },
 
-  /* ---------- Screen data loading ---------- */
-  async loadProjects() {
-    View.renderFeatured(Model.featured);
-    if (Model.state.reposLoaded) return;
-    const { repos, live } = await Model.fetchRepos();
-    const status = live
-      ? `${repos.length} repositories · live from GitHub`
-      : "Showing pinned work · GitHub API unavailable right now";
-    View.renderRepos(repos, status, Model);
-    Model.state.reposLoaded = true;
-  },
-
   loadSkills() {
     if (!Model.state.skillsBuilt) {
-      View.renderSkills(Model.skills);
+      View.renderP3RStats(Model.p3rStats);
       Model.state.skillsBuilt = true;
     }
-    View.animateSkillBars();
+    View.animateP3RStats();
   },
 
-  /* ---------- Sound (browsers block audio until first user gesture) ---------- */
-  play() {
-    if (this.audioUnlocked) View.playSelect();
+  setP3RView(mode) {
+    Model.p3rStats.activeTab = mode;
+    View.setP3RView(mode, true);
   },
 
- bindAudioUnlock() {
-  const unlock = () => {
-    this.audioUnlocked = true;
+  bindSkills() {
+    // Unified view without shoulder buttons
+  },
 
-    const video = document.getElementById("home-video");
+  loadFotografia() {
+    View.renderPhotoGallery(Model.currentAlbumData, Model.currentPhotoIndex);
+  },
 
-    if (video) {
-      video.muted = false;
-      video.volume = 0.5;
-      video.play().catch(() => {});
+  switchAlbum(albumId) {
+    if (!Model.albums[albumId] || Model.state.currentAlbum === albumId) return;
+    View.playSelect();
+    Model.state.currentAlbum = albumId;
+    View.renderPhotoGallery(Model.currentAlbumData, Model.currentPhotoIndex);
+  },
+
+  setPhoto(index, playSound = true) {
+    const photos = Model.currentPhotos;
+    if (!photos || !photos.length) return;
+    const n = photos.length;
+    const next = (index + n) % n;
+    if (next !== Model.currentPhotoIndex && playSound) {
+      View.playHover();
     }
-  };
+    Model.currentPhotoIndex = next;
+    View.updateActivePhoto(Model.currentAlbumData, next);
+  },
 
-  addEventListener("pointerdown", unlock, { once: true, capture: true });
-  addEventListener("keydown", unlock, { once: true, capture: true });
-},
-  bindAudioButton() {
-    const button = document.getElementById("audio-toggle");
-    const video = document.getElementById("home-video");
+  bindPhotography() {
+    // Initial render in background so it is ready
+    if (Model.currentAlbumData) {
+      View.renderPhotoGallery(Model.currentAlbumData, Model.currentPhotoIndex);
+    }
 
-    if (!button || !video) return;
-
-    button.addEventListener("click", (e) => {
-      e.stopPropagation();
-
-      video.muted = !video.muted;
-
-      if (!video.muted) {
-        video.play().catch(() => {});
-        button.textContent = "🔊";
-        button.setAttribute("aria-label", "Mute audio");
-      } else {
-        button.textContent = "🔇";
-        button.setAttribute("aria-label", "Turn audio on");
-      }
+    // Category / Album slots (P3R save/load screen style)
+    document.querySelectorAll(".save-slot[data-album]").forEach(slot => {
+      slot.addEventListener("click", () => {
+        const albumId = slot.dataset.album;
+        this.switchAlbum(albumId);
+        // Update save-slot active states
+        document.querySelectorAll(".save-slot").forEach(s => s.classList.toggle("active", s.dataset.album === albumId));
+      });
     });
+
+    if (View.els.photoPrevBtn) {
+      View.els.photoPrevBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        View.playSelect();
+        this.setPhoto(Model.currentPhotoIndex - 1, false);
+      });
+    }
+
+    if (View.els.photoNextBtn) {
+      View.els.photoNextBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        View.playSelect();
+        this.setPhoto(Model.currentPhotoIndex + 1, false);
+      });
+    }
+
+    if (View.els.photoMainTrigger) {
+      View.els.photoMainTrigger.addEventListener("click", () => {
+        View.playSelect();
+        View.openLightbox(Model.currentPhotos[Model.currentPhotoIndex], Model.currentPhotoIndex, Model.currentPhotos.length, Model.currentAlbumData.title);
+      });
+    }
+
+    if (View.els.photoZoomBtn) {
+      View.els.photoZoomBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        View.playSelect();
+        View.openLightbox(Model.currentPhotos[Model.currentPhotoIndex], Model.currentPhotoIndex, Model.currentPhotos.length, Model.currentAlbumData.title);
+      });
+    }
+
+    if (View.els.photoThumbGrid) {
+      View.els.photoThumbGrid.addEventListener("click", (e) => {
+        const item = e.target.closest(".p3r-thumb-item");
+        if (!item) return;
+        const idx = parseInt(item.dataset.index, 10);
+        if (!isNaN(idx)) {
+          View.playSelect();
+          this.setPhoto(idx, false);
+        }
+      });
+    }
+
+    // Lightbox events
+    if (View.els.lightboxClose) {
+      View.els.lightboxClose.addEventListener("click", () => {
+        View.playBack();
+        View.closeLightbox();
+      });
+    }
+    if (View.els.lightboxBackdrop) {
+      View.els.lightboxBackdrop.addEventListener("click", () => {
+        View.playBack();
+        View.closeLightbox();
+      });
+    }
+    if (View.els.lightboxPrev) {
+      View.els.lightboxPrev.addEventListener("click", () => {
+        View.playSelect();
+        this.setPhoto(Model.currentPhotoIndex - 1, false);
+      });
+    }
+    if (View.els.lightboxNext) {
+      View.els.lightboxNext.addEventListener("click", () => {
+        View.playSelect();
+        this.setPhoto(Model.currentPhotoIndex + 1, false);
+      });
+    }
   },
 
   /* ---------- Input bindings ---------- */
@@ -158,10 +195,9 @@ goTo(screen) {
     document.querySelectorAll("[data-back]").forEach(b =>
       b.addEventListener("click", () => this.goTo("home")));
 
-    // Clicking the name always takes you home
     document.getElementById("big-name").addEventListener("click", () => {
       if (Model.state.screen !== "home") this.goTo("home");
-      else this.play();
+      else View.playSelect();
     });
   },
 
@@ -172,6 +208,31 @@ goTo(screen) {
         else if (e.key === "ArrowUp") { this.select(Model.state.menuIndex - 1); e.preventDefault(); }
         else if (e.key === "Enter") {
           this.goTo(View.els.menuItems[Model.state.menuIndex].dataset.target);
+        }
+      } else if (Model.state.screen === "fotografia") {
+        const isLightboxOpen = View.els.lightbox && View.els.lightbox.classList.contains("open");
+        if (e.key === "ArrowLeft") {
+          this.setPhoto(Model.currentPhotoIndex - 1);
+          e.preventDefault();
+        } else if (e.key === "ArrowRight") {
+          this.setPhoto(Model.currentPhotoIndex + 1);
+          e.preventDefault();
+        } else if (e.key === "Escape") {
+          if (isLightboxOpen) {
+            View.closeLightbox();
+            View.playBack();
+            e.preventDefault();
+          } else {
+            this.goTo("home");
+          }
+        }
+      } else if (Model.state.screen === "skills") {
+        if (e.key === "ArrowLeft" || e.key === "q" || e.key === "Q" || e.key === "ArrowRight" || e.key === "e" || e.key === "E") {
+          View.playSelect();
+          View.animateP3RStats();
+          e.preventDefault();
+        } else if (e.key === "Escape") {
+          this.goTo("home");
         }
       } else if (e.key === "Escape") {
         this.goTo("home");
