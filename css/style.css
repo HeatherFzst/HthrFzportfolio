@@ -36,6 +36,42 @@ body{
   background:radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.65) 100%);
 }
 
+/* Pistas de teclado: abajo a la derecha, con una línea fina encima, en todas las pantallas */
+#key-hints {
+  position: fixed;
+  right: 4vw;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px solid rgba(191, 239, 255, 0.6);
+  font-family: 'Barlow', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bfefff;
+  pointer-events: none;
+}
+
+#key-hints .key {
+  display: inline-block;
+  background: #fff;
+  color: #000;
+  padding: 1px 7px;
+  margin-right: 6px;
+  transform: skewX(-8deg);
+}
+
+/* Espacio para que las pistas no tapen el final de las pantallas con scroll */
+.sub,
+#screen-fotografia,
+#screen-skills {
+  padding-bottom: 64px;
+}
+
 /* ============ SHELL / HUD ============ */
 #shell{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;}
 
@@ -763,34 +799,8 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
   transform: scale(1.08);
 }
 
-.save-screen-footer {
-  display: flex;
-  gap: 18px;
-  padding: 8px 18px;
-  background: linear-gradient(135deg, rgba(4, 8, 18, 0.94), rgba(4, 8, 18, 0.94));
-  border: 2px solid rgba(30, 60, 100, 0.4);
-  border-top: none;
-  clip-path: polygon(1% 0, 99% 0, 100% 100%, 0 100%);
-}
 
-.save-hint {
-  font-size: 12px;
-  font-weight: 700;
-  color: #bfefff;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
 
-.save-hint .key {
-  display: inline-block;
-  background: #0a4bd6;
-  color: #000;
-  padding: 1px 6px;
-  margin-right: 5px;
-  font-weight: 900;
-  border-radius: 2px;
-  font-size: 11px;
-}
 
 #p3r-photo-layout {
   display: flex;
@@ -1908,10 +1918,15 @@ body[data-screen]:not([data-screen="fotografia"]) #sub-bg-video {
 }
 
 .p3r-tech-card .skill-summary {
+  display: none;
   font-size: 13px;
   line-height: 1.5;
   color: inherit;
   margin: 10px 0 12px;
+}
+
+.p3r-tech-card:hover .skill-summary {
+  display: block;
 }
 
 .p3r-tech-card .tech-pills-row {
