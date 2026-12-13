@@ -24,7 +24,7 @@ Cada pantalla tiene su propio fondo. Solo se reproduce el vídeo de la pantalla 
 │   └── controller.js     Eventos: teclado, ratón y navegación
 ├── assets/
 │   ├── video/            Fondos en vídeo (bg, projects_bg, skills_bg, sub_bg)
-│   │                     y about_bg_static.jpg para Sobre mí
+│   │                     y about_bg.mp4 para Sobre mí
 │   ├── fotografia/       Fotos de cada álbum y sus miniaturas (thumbs/)
 │   ├── projects/         Imágenes de las tarjetas de proyectos
 │   ├── cursors/          Cursores animados (normal.png, link.png)

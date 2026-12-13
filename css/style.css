@@ -273,7 +273,8 @@ body{
 
 /* ---------- ABOUT / CONTACT ---------- */
 .paper{
-  max-width:760px;background:var(--white);color:var(--ink);
+  max-width:760px;background:rgba(246,244,239,.84);color:var(--ink);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   padding:30px 34px;font-size:18px;line-height:1.55;
   clip-path:polygon(0 4%, 2% 0, 100% 0, 100% 94%, 98% 100%, 0 100%);
   transform:rotate(-.6deg);box-shadow:10px 10px 0 rgba(0,0,0,.55);
@@ -408,9 +409,10 @@ body{
   -webkit-backface-visibility: hidden;
 }
 
-/* About static bg — no animation, just a still centered cover */
-.about-bg-static {
+/* About bg: cover, anchored left so the wind turbine stays in view on any aspect ratio */
+#about-bg-video {
   object-fit: cover;
+  object-position: 30% 50%;
 }
 
 /* Skills video cropped — fill viewport covering crop zones */
@@ -439,10 +441,10 @@ body[data-screen]:not([data-screen="skills"]) #skills-bg-video {
   opacity: 0 !important;
 }
 
-body[data-screen="about"] #about-bg-img {
+body[data-screen="about"] #about-bg-video {
   opacity: 1 !important;
 }
-body[data-screen]:not([data-screen="about"]) #about-bg-img {
+body[data-screen]:not([data-screen="about"]) #about-bg-video {
   opacity: 0 !important;
 }
 

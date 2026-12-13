@@ -88,6 +88,7 @@ const View = {
     projects: "projects-bg-video",
     skills: "skills-bg-video",
     fotografia: "sub-bg-video",
+    about: "about-bg-video",
   },
 
   syncBgVideo(name) {
