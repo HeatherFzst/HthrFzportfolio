@@ -2064,3 +2064,66 @@ body[data-screen="skills"] .p3r-status-stage {
 @media (max-width: 900px) {
   .proj-layout { grid-template-columns: 1fr; }
 }
+
+/* ---------- MÓVIL: pantallas estrechas y táctiles ---------- */
+
+/* Habilidades: el banner apila los medidores a ancho completo, sin desbordar */
+@media (max-width: 768px) {
+  .p3r-vitals-group {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .p3r-vital-meter {
+    width: 100%;
+    box-sizing: border-box;
+    min-width: 0;
+  }
+  .p3r-vital-meter .vital-bar-track {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+/* Fotografía: la barra de abajo hace wrap si no cabe */
+@media (max-width: 700px) {
+  .p3r-photo-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
+/* Pantallas táctiles: sin pistas de teclado y con botones de al menos 44 px */
+@media (hover: none) and (pointer: coarse) {
+  #key-hints {
+    display: none;
+  }
+  .p3r-photo-nav-keys {
+    display: none;
+  }
+  .back-btn,
+  .proj-cta,
+  .p3r-lightbox-trigger {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .p3r-lightbox-trigger {
+    padding: 10px 14px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .paper a {
+    display: inline-block;
+    padding: 10px 2px;
+  }
+  .menu-item {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  #p3r-lightbox button {
+    min-height: 44px;
+  }
+}
