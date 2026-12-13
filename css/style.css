@@ -131,6 +131,9 @@ body{
   color: #bfefff; /* Azul claro */
 }
 .menu-item .ransom{font-size:clamp(26px,4.2vw,56px);}
+/* Letters of the menu: the global -0.15em overlap is for the name only, here it fuses the condensed letters */
+.menu-item .ransom .ch{margin-right:0.04em;}
+.menu-item .ransom .ch[data-char=" "]{width:0.28em;}
 .loaded .menu-item{animation:menuIn .55s cubic-bezier(.2,1.2,.3,1) forwards;}
 .menu-item:nth-child(1){animation-delay:.15s;}
 .menu-item:nth-child(2){animation-delay:.25s;}
