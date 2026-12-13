@@ -20,7 +20,7 @@ const Model = {
   featured: [
     {
       title: "Rosa Azul",
-      tag: "Interactive Bloom",
+      tag: "Floración interactiva",
       color: "#00d2ff",
       live: true,
       url: "https://github.com/HeatherFzst/rosa-azul",
@@ -62,65 +62,65 @@ const Model = {
 
   p3rStats: {
     developerName: "Heather",
-    title: "FULL-STACK & CREATIVE DEV",
-    badge: "ENGINEER",
+    title: "DESARROLLADOR FULL-STACK Y CREATIVO",
+    badge: "INGENIERO",
     level: 99,
     metrics: [
-      { id: "code", label: "CODE", name: "Full-Stack Tech", val: 96, max: 100 },
-      { id: "arch", label: "ARCH", name: "System Design", val: 93, max: 100 }
+      { id: "code", label: "CÓDIGO", name: "Tecnología full-stack", val: 96, max: 100 },
+      { id: "arch", label: "ARQ", name: "Diseño de sistemas", val: 93, max: 100 }
     ],
     arcana: {
-      name: "The Creator",
-      specialty: "Full-Stack, 3D Interactive & Multimedia Ecosystem"
+      name: "El creador",
+      specialty: "Full-Stack, 3D interactivo y ecosistema multimedia"
     },
     // Core Tech Stack (Columna 1)
     techStack: [
       {
         id: "python",
-        name: "Python & Flask",
-        sub: "Backend & Relational DB",
+        name: "Python y Flask",
+        sub: "Backend y BD relacional",
         element: "ELEC",
         color: "#00d2ff",
         level: 5,
         max: 5,
-        rank: "RANK MAX",
+        rank: "RANGO MÁX",
         techs: ["Flask", "SQLAlchemy", "REST APIs", "SQLite", "ReportLab"],
         desc: "Desarrollo de servicios backend robustos, modelado de bases de datos relacionales y generación automatizada de reportes empresariales."
       },
       {
         id: "javascript",
-        name: "JavaScript & Web",
-        sub: "Modern Frontend Engine",
+        name: "JavaScript y Web",
+        sub: "Motor frontend moderno",
         element: "FIRE",
         color: "#ff7700",
         level: 5,
         max: 5,
-        rank: "RANK MAX",
-        techs: ["Vanilla ES6+", "DOM Engine", "Vite", "MVC Architecture", "Async/Await"],
+        rank: "RANGO MÁX",
+        techs: ["Vanilla ES6+", "Motor DOM", "Vite", "MVC Architecture", "Async/Await"],
         desc: "Arquitectura reactiva sin sobrecarga de dependencias, diseño modular de alta fidelidad visual y control dinámico de estados."
       },
       {
         id: "threejs",
-        name: "Three.js & 3D Web",
-        sub: "Interactive 3D Platforms",
+        name: "Three.js y web 3D",
+        sub: "Plataformas 3D interactivas",
         element: "ICE",
         color: "#7be0ff",
         level: 4,
         max: 5,
-        rank: "RANK 4",
-        techs: ["Three.js", "WebGL", "OrbitControls", "3D Asset Pipeline", "React 3D"],
+        rank: "RANGO 4",
+        techs: ["Three.js", "WebGL", "OrbitControls", "Pipeline de assets 3D", "React 3D"],
         desc: "Visualización inmersiva en tiempo real, renderizado de mallas 3D complejas en el navegador y control de cámaras interactivas."
       },
       {
         id: "svg_anim",
-        name: "Vector & Motion FX",
-        sub: "SVG Organic Blossom",
+        name: "Vectores y efectos de movimiento",
+        sub: "Floración orgánica SVG",
         element: "WIND",
         color: "#00e5a3",
         level: 5,
         max: 5,
-        rank: "RANK MAX",
-        techs: ["SVG Paths", "CSS Keyframes", "Cubic Bézier", "Canvas 2D", "Particles"],
+        rank: "RANGO MÁX",
+        techs: ["SVG Paths", "CSS Keyframes", "Cubic Bézier", "Canvas 2D", "Partículas"],
         desc: "Animación procedural de alta precisión, efectos botánicos pétalo a pétalo y sincronización cinemática de interfaces interactivas."
       }
     ],
@@ -128,49 +128,49 @@ const Model = {
     multidisciplinary: [
       {
         id: "fotografia",
-        name: "Fotografía & Color",
-        sub: "Composición & Revelado",
+        name: "Fotografía y color",
+        sub: "Composición y revelado",
         element: "BLESS",
         color: "#ffd700",
         level: 5,
         max: 5,
-        rank: "RANK 5",
-        techs: ["Sony ZV-1", "Canon T6i", "Lightroom", "Color Grading", "Encuadres"],
+        rank: "RANGO 5",
+        techs: ["Sony ZV-1", "Canon T6i", "Lightroom", "Gradación de color", "Encuadres"],
         desc: "Dominio de óptica fotográfica, revelado estético de curvas de tonos, composición cinematográfica y producción audiovisual."
       },
       {
         id: "hardware",
-        name: "Hardware & Sistemas",
-        sub: "Arquitectura & Diagnóstico",
+        name: "Hardware y sistemas",
+        sub: "Arquitectura y diagnóstico",
         element: "STRIKE",
         color: "#e2e8f0",
         level: 4,
         max: 5,
-        rank: "RANK 4",
+        rank: "RANGO 4",
         techs: ["Intervención de Equipos", "Diagnóstico", "Benchmarking", "Optimización"],
         desc: "Mantenimiento preventivo y correctivo, expansión física de componentes y optimización de arquitectura de hardware."
       },
       {
         id: "ai_workflows",
-        name: "IA & Prompting",
+        name: "IA y prompting",
         sub: "Ingeniería de Flujos con IA",
         element: "ALMIGHTY",
         color: "#c084fc",
         level: 5,
         max: 5,
-        rank: "RANK MAX",
-        techs: ["MCP Servers", "Pair Programming", "Automatización", "Model Tuning"],
+        rank: "RANGO MÁX",
+        techs: ["MCP Servers", "Programación en pareja", "Automatización", "Ajuste de modelos"],
         desc: "Integración de protocolos de contexto (MCP), aceleración de desarrollo y resolución de problemas complejos asistidos por IA."
       },
       {
         id: "git_deploy",
-        name: "DevOps & Control",
-        sub: "Git, Railway & Vercel",
+        name: "DevOps y control",
+        sub: "Git, Railway y Vercel",
         element: "SUPPORT",
         color: "#38bdf8",
         level: 4,
         max: 5,
-        rank: "RANK 4",
+        rank: "RANGO 4",
         techs: ["Git / GitHub", "Railway", "Vercel", "Docker / Procfile", "CI/CD"],
         desc: "Gestión rigurosa de versiones, empaquetado de producción y despliegue automatizado en entornos cloud modernos."
       }
@@ -180,8 +180,8 @@ const Model = {
   "comiccon": {
     "id": "comiccon",
     "title": "COMIC CON 2026",
-    "tag": "SPECIAL ARCHIVE",
-    "subtitle": "HONDURAS // SPECIAL GUEST",
+    "tag": "ARCHIVO ESPECIAL",
+    "subtitle": "HONDURAS // INVITADO ESPECIAL",
     "photos": [
       {
         "index": 1,
@@ -638,8 +638,8 @@ const Model = {
   "miku": {
     "id": "miku",
     "title": "PELUCHE MIKU",
-    "tag": "PLUSH ARCHIVE",
-    "subtitle": "HATSUNE MIKU // EXCLUSIVE",
+    "tag": "ARCHIVO DE PELUCHE",
+    "subtitle": "HATSUNE MIKU // EXCLUSIVO",
     "photos": [
       {
         "index": 1,

@@ -177,7 +177,7 @@ const View = {
         <span class="lang" style="--lc:${f.color}">${f.tag}</span>
         <h3>${f.live ? '<span class="live-dot"></span>' : ""}${this.splitTitle(f.title)}</h3>
         <p>${f.desc}</p>
-        <div class="meta"><span>${f.live ? "LIVE NOW" : "HIGHLIGHT"}</span><span class="go">${f.cta}</span></div>`;
+        <div class="meta"><span>${f.live ? "EN VIVO" : "DESTACADO"}</span><span class="go">${f.cta}</span></div>`;
       this.els.featGrid.appendChild(a);
     });
   },
@@ -223,7 +223,7 @@ const View = {
           <div class="p3r-id-persona-row">
             <div class="p3r-arcana-badge">
               <span class="arcana-gem">◆</span>
-              <span class="arcana-name">ARCANA: ${stats.arcana.name}</span>
+              <span class="arcana-name">ARCANO: ${stats.arcana.name}</span>
               <span class="persona-sep">|</span>
               <span class="persona-name">${stats.arcana.specialty}</span>
             </div>
@@ -304,14 +304,14 @@ const View = {
     const photos = albumData.photos;
 
     // Update album header text & tags
-    if (this.els.photoAlbumTag) this.els.photoAlbumTag.textContent = albumData.tag || "ARCHIVE";
-    if (this.els.photoAlbumTitle) this.els.photoAlbumTitle.textContent = albumData.title || "GALLERY";
-    if (this.els.photoWmTitle) this.els.photoWmTitle.textContent = albumData.title || "GALLERY";
-    if (this.els.photoWmSub) this.els.photoWmSub.textContent = albumData.subtitle || "EXCLUSIVE";
-    if (this.els.reelSubTag) this.els.reelSubTag.textContent = albumData.tag || "ARCHIVE";
-    if (this.els.reelAlbumTitle) this.els.reelAlbumTitle.textContent = albumData.title || "GALLERY";
+    if (this.els.photoAlbumTag) this.els.photoAlbumTag.textContent = albumData.tag || "ARCHIVO";
+    if (this.els.photoAlbumTitle) this.els.photoAlbumTitle.textContent = albumData.title || "GALERÍA";
+    if (this.els.photoWmTitle) this.els.photoWmTitle.textContent = albumData.title || "GALERÍA";
+    if (this.els.photoWmSub) this.els.photoWmSub.textContent = albumData.subtitle || "EXCLUSIVO";
+    if (this.els.reelSubTag) this.els.reelSubTag.textContent = albumData.tag || "ARCHIVO";
+    if (this.els.reelAlbumTitle) this.els.reelAlbumTitle.textContent = albumData.title || "GALERÍA";
     if (this.els.reelCountText) this.els.reelCountText.textContent = `${photos.length} FOTOS`;
-    if (this.els.lightboxAlbumTitle) this.els.lightboxAlbumTitle.textContent = albumData.title || "GALLERY";
+    if (this.els.lightboxAlbumTitle) this.els.lightboxAlbumTitle.textContent = albumData.title || "GALERÍA";
 
     // Update album slot active states
     if (this.els.albumSlots) {
@@ -360,7 +360,7 @@ const View = {
     if (this.els.lightbox && this.els.lightbox.classList.contains("open")) {
       if (this.els.lightboxImg) this.els.lightboxImg.src = p.webPath;
       if (this.els.lightboxCode) this.els.lightboxCode.textContent = p.code;
-      if (this.els.lightboxAlbumTitle) this.els.lightboxAlbumTitle.textContent = albumData.title || "GALLERY";
+      if (this.els.lightboxAlbumTitle) this.els.lightboxAlbumTitle.textContent = albumData.title || "GALERÍA";
       if (this.els.lightboxCounter) {
         this.els.lightboxCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
       }
@@ -371,7 +371,7 @@ const View = {
     if (!this.els.lightbox) return;
     if (this.els.lightboxImg) this.els.lightboxImg.src = photo.webPath;
     if (this.els.lightboxCode) this.els.lightboxCode.textContent = photo.code;
-    if (this.els.lightboxAlbumTitle) this.els.lightboxAlbumTitle.textContent = albumTitle || "GALLERY";
+    if (this.els.lightboxAlbumTitle) this.els.lightboxAlbumTitle.textContent = albumTitle || "GALERÍA";
     if (this.els.lightboxCounter) {
       this.els.lightboxCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
     }

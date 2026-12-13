@@ -202,6 +202,13 @@ const Controller = {
         } else if (e.key === "ArrowRight") {
           this.setPhoto(Model.currentPhotoIndex + 1);
           e.preventDefault();
+        } else if (e.key === "Enter") {
+          // Enter opens the lightbox for the current photo (unless a button has focus: it keeps its own action)
+          if (!isLightboxOpen && e.target.tagName !== "BUTTON") {
+            View.playSelect();
+            View.openLightbox(Model.currentPhotos[Model.currentPhotoIndex], Model.currentPhotoIndex, Model.currentPhotos.length, Model.currentAlbumData.title);
+            e.preventDefault();
+          }
         } else if (e.key === "Escape") {
           if (isLightboxOpen) {
             View.closeLightbox();
