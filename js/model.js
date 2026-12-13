@@ -62,117 +62,117 @@ const Model = {
 
   p3rStats: {
     developerName: "Heather",
-    title: "DESARROLLADOR FULL-STACK Y CREATIVO",
-    badge: "INGENIERO",
-    level: 99,
+    title: "ESTUDIANTE Y CREADOR AUTODIDACTA",
+    badge: "ESTUDIANTE",
+    level: 18,
     metrics: [
-      { id: "code", label: "CÓDIGO", name: "Tecnología full-stack", val: 96, max: 100 },
-      { id: "arch", label: "ARQ", name: "Diseño de sistemas", val: 93, max: 100 }
+      { id: "code", label: "CÓDIGO", name: "Programación", val: 45, max: 100 },
+      { id: "arch", label: "INGLÉS", name: "Inglés intermedio-avanzado", val: 70, max: 100 }
     ],
     arcana: {
-      name: "El creador",
-      specialty: "Full-Stack, 3D interactivo y ecosistema multimedia"
+      name: "El Mago",
+      specialty: "Aprender haciendo: código, IA y fotografía"
     },
-    // Core Tech Stack (Columna 1)
+    // Pila técnica (columna 1)
     techStack: [
       {
-        id: "python",
-        name: "Python y Flask",
-        sub: "Backend y BD relacional",
+        id: "java",
+        name: "Java",
+        sub: "Programación 1 en NetBeans",
         element: "ELEC",
         color: "#00d2ff",
-        level: 5,
+        level: 2,
         max: 5,
-        rank: "RANGO MÁX",
-        techs: ["Flask", "SQLAlchemy", "REST APIs", "SQLite", "ReportLab"],
-        desc: "Desarrollo de servicios backend robustos, modelado de bases de datos relacionales y generación automatizada de reportes empresariales."
+        rank: "RANGO 2",
+        techs: ["Java", "NetBeans", "POO básica"],
+        desc: "Proyectos de la clase de Programación 1: lógica, estructuras y programas de consola en Java."
       },
       {
-        id: "javascript",
-        name: "JavaScript y Web",
-        sub: "Motor frontend moderno",
+        id: "web_ia",
+        name: "Web con IA",
+        sub: "Vibecoding full-stack",
         element: "FIRE",
         color: "#ff7700",
-        level: 5,
+        level: 3,
         max: 5,
-        rank: "RANGO MÁX",
-        techs: ["Vanilla ES6+", "Motor DOM", "Vite", "MVC Architecture", "Async/Await"],
-        desc: "Arquitectura reactiva sin sobrecarga de dependencias, diseño modular de alta fidelidad visual y control dinámico de estados."
+        rank: "RANGO 3",
+        techs: ["JavaScript", "HTML/CSS", "Three.js", "SVG", "Prompting"],
+        desc: "Creo aplicaciones web guiando a la IA: model3d (login, base de datos y visor 3D) y animaciones de flores en SVG."
       },
       {
-        id: "threejs",
-        name: "Three.js y web 3D",
-        sub: "Plataformas 3D interactivas",
+        id: "db",
+        name: "Bases de datos",
+        sub: "SQLite",
         element: "ICE",
         color: "#7be0ff",
-        level: 4,
+        level: 2,
         max: 5,
-        rank: "RANGO 4",
-        techs: ["Three.js", "WebGL", "OrbitControls", "Pipeline de assets 3D", "React 3D"],
-        desc: "Visualización inmersiva en tiempo real, renderizado de mallas 3D complejas en el navegador y control de cámaras interactivas."
-      },
-      {
-        id: "svg_anim",
-        name: "Vectores y efectos de movimiento",
-        sub: "Floración orgánica SVG",
-        element: "WIND",
-        color: "#00e5a3",
-        level: 5,
-        max: 5,
-        rank: "RANGO MÁX",
-        techs: ["SVG Paths", "CSS Keyframes", "Cubic Bézier", "Canvas 2D", "Partículas"],
-        desc: "Animación procedural de alta precisión, efectos botánicos pétalo a pétalo y sincronización cinemática de interfaces interactivas."
-      }
-    ],
-    // Multidisciplinary & Systems (Columna 2)
-    multidisciplinary: [
-      {
-        id: "fotografia",
-        name: "Fotografía y color",
-        sub: "Composición y revelado",
-        element: "BLESS",
-        color: "#ffd700",
-        level: 5,
-        max: 5,
-        rank: "RANGO 5",
-        techs: ["Sony ZV-1", "Canon T6i", "Lightroom", "Gradación de color", "Encuadres"],
-        desc: "Dominio de óptica fotográfica, revelado estético de curvas de tonos, composición cinematográfica y producción audiovisual."
-      },
-      {
-        id: "hardware",
-        name: "Hardware y sistemas",
-        sub: "Arquitectura y diagnóstico",
-        element: "STRIKE",
-        color: "#e2e8f0",
-        level: 4,
-        max: 5,
-        rank: "RANGO 4",
-        techs: ["Intervención de Equipos", "Diagnóstico", "Benchmarking", "Optimización"],
-        desc: "Mantenimiento preventivo y correctivo, expansión física de componentes y optimización de arquitectura de hardware."
-      },
-      {
-        id: "ai_workflows",
-        name: "IA y prompting",
-        sub: "Ingeniería de Flujos con IA",
-        element: "ALMIGHTY",
-        color: "#c084fc",
-        level: 5,
-        max: 5,
-        rank: "RANGO MÁX",
-        techs: ["MCP Servers", "Programación en pareja", "Automatización", "Ajuste de modelos"],
-        desc: "Integración de protocolos de contexto (MCP), aceleración de desarrollo y resolución de problemas complejos asistidos por IA."
+        rank: "RANGO 2",
+        techs: ["SQLite", "Tablas de usuarios", "Login"],
+        desc: "Base de datos de usuarios con registro e inicio de sesión para mis proyectos web."
       },
       {
         id: "git_deploy",
-        name: "DevOps y control",
-        sub: "Git, Railway y Vercel",
-        element: "SUPPORT",
-        color: "#38bdf8",
+        name: "Git y despliegue",
+        sub: "GitHub, Railway y Pages",
+        element: "WIND",
+        color: "#00e5a3",
+        level: 3,
+        max: 5,
+        rank: "RANGO 3",
+        techs: ["Git", "GitHub", "Railway", "GitHub Pages"],
+        desc: "Control de versiones de mis proyectos y despliegue en la nube: model3d en Railway y este portafolio en GitHub Pages."
+      }
+    ],
+    // Multidisciplinar (columna 2)
+    multidisciplinary: [
+      {
+        id: "ai_workflows",
+        name: "IA generativa",
+        sub: "Gemini, Claude y ChatGPT",
+        element: "ALMIGHTY",
+        color: "#c084fc",
         level: 4,
         max: 5,
         rank: "RANGO 4",
-        techs: ["Git / GitHub", "Railway", "Vercel", "Docker / Procfile", "CI/CD"],
-        desc: "Gestión rigurosa de versiones, empaquetado de producción y despliegue automatizado en entornos cloud modernos."
+        techs: ["Gemini", "Claude", "ChatGPT", "Skills personalizadas", "Antigravity IDE"],
+        desc: "Uso diario de las tres grandes IAs; personalizo asistentes con skills y trabajo con un IDE que las integra."
+      },
+      {
+        id: "fotografia",
+        name: "Fotografía",
+        sub: "Eventos y producto",
+        element: "BLESS",
+        color: "#ffd700",
+        level: 3,
+        max: 5,
+        rank: "RANGO 3",
+        techs: ["Sony ZV-1", "Composición", "Lightroom (básico)"],
+        desc: "Fotografía de eventos como Comic Con y sesiones de producto; edición ligera en Lightroom."
+      },
+      {
+        id: "hardware",
+        name: "Hardware",
+        sub: "Desmontaje y reparación",
+        element: "STRIKE",
+        color: "#e2e8f0",
+        level: 3,
+        max: 5,
+        rank: "RANGO 3",
+        techs: ["Cambio de piezas", "Desmontaje", "Consolas", "Laptops", "Periféricos"],
+        desc: "He desmontado y cambiado piezas en PS2, PS3, laptops, ratones y teclados propios."
+      },
+      {
+        id: "diseno",
+        name: "Diseño y ofimática",
+        sub: "Presentaciones y contenido",
+        element: "SUPPORT",
+        color: "#38bdf8",
+        level: 3,
+        max: 5,
+        rank: "RANGO 3",
+        techs: ["Canva", "Figma", "Mentimeter", "CapCut", "Office"],
+        desc: "Diseño de presentaciones y gráficos, edición de videos cortos y manejo de Word, Excel y PowerPoint."
       }
     ]
   },
